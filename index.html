@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>EcoBot V4</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 40px; background:#f4f4f4; }
+input { padding:10px; width:260px; }
+button { padding:10px; }
+#out { margin-top:20px; white-space:pre-line; text-align:left; display:inline-block; background:white; padding:15px; border-radius:10px; max-width:500px; }
+</style>
+</head>
+<body>
+
+<h2>♻️ EcoBot V4</h2>
+
+<input id="input" placeholder="Scrivi un oggetto (es. sedia)">
+<button onclick="ask()">Invia</button>
+
+<div id="out"></div>
+
+<script>
+const database = {
+  "sedia": {
+    descrizione: "Sedia ecologica in legno riciclato",
+    procedimento: [
+      "Recupera pallet o legno riciclato",
+      "Taglia le tavole della base e dello schienale",
+      "Carteggia il legno per eliminare schegge",
+      "Assembla con viti o colla ecologica",
+      "Applica vernice naturale protettiva"
+    ]
+  },
+
+  "tavolo": {
+    descrizione: "Tavolo sostenibile in materiali riciclati",
+    procedimento: [
+      "Recupera assi di legno o pallet",
+      "Crea la struttura della base",
+      "Fissa il piano superiore",
+      "Rinforza con supporti metallici riciclati",
+      "Lucida con olio naturale"
+    ]
+  },
+
+  "lampada": {
+    descrizione: "Lampada LED a basso consumo",
+    procedimento: [
+      "Recupera un contenitore trasparente",
+      "Installa una striscia LED",
+      "Collega a batteria ricaricabile",
+      "Decora con materiali naturali",
+      "Testa il consumo energetico"
+    ]
+  },
+
+  "bicicletta": {
+    descrizione: "Bici riciclata eco-friendly",
+    procedimento: [
+      "Recupera telaio usato",
+      "Sostituisci gomme e catena",
+      "Lubrifica tutte le parti mobili",
+      "Aggiungi accessori riflettenti",
+      "Test di sicurezza finale"
+    ]
+  },
+
+  "zaino": {
+    descrizione: "Zaino in tessuti riciclati",
+    procedimento: [
+      "Recupera vecchi tessuti o jeans",
+      "Taglia e crea pannelli",
+      "Cuci le parti principali",
+      "Aggiungi cinghie rinforzate",
+      "Rifinisci cuciture interne"
+    ]
+  },
+
+  "serra": {
+    descrizione: "Mini serra domestica",
+    procedimento: [
+      "Recupera bottiglie o vetro",
+      "Costruisci struttura in legno",
+      "Crea base ventilata",
+      "Installa pannelli trasparenti",
+      "Aggiungi sistema di irrigazione"
+    ]
+  },
+
+  "compost": {
+    descrizione: "Sistema compost domestico",
+    procedimento: [
+      "Recupera contenitore ventilato",
+      "Aggiungi strati di rifiuti organici",
+      "Alterna materiali secchi e umidi",
+      "Mescola ogni 5-7 giorni",
+      "Attendi decomposizione naturale"
+    ]
+  },
+
+  "pannello solare": {
+    descrizione: "Mini pannello solare domestico",
+    procedimento: [
+      "Recupera celle solari",
+      "Collega in serie/parallelo",
+      "Fissa su base rigida",
+      "Collega a batteria di accumulo",
+      "Test esposizione solare"
+    ]
+  },
+
+  "fontana": {
+    descrizione: "Fontana riciclo acqua",
+    procedimento: [
+      "Recupera pompa a basso consumo",
+      "Crea circuito chiuso",
+      "Installa contenitore acqua",
+      "Aggiungi filtro naturale",
+      "Test flusso continuo"
+    ]
+  },
+
+  "casa": {
+    descrizione: "Casa eco-sostenibile",
+    procedimento: [
+      "Progetta struttura in materiali naturali",
+      "Usa isolamento ecologico",
+      "Installa pannelli solari",
+      "Recupera acqua piovana",
+      "Ottimizza ventilazione naturale"
+    ]
+  }
+};
+
+function ask() {
+  const input = document.getElementById("input").value.toLowerCase();
+  const out = document.getElementById("out");
+
+  if (!input) {
+    out.innerText = "Scrivi un oggetto!";
+    return;
+  }
+
+  const item = database[input];
+
+  if (!item) {
+    out.innerText = "EcoBot V4: oggetto non trovato. Prova: sedia, tavolo, lampada, bicicletta, zaino, serra, compost, pannello solare, fontana, casa.";
+    return;
+  }
+
+  let text = "♻️ EcoBot V4\n\n";
+  text += "Oggetto: " + input + "\n";
+  text += "Descrizione: " + item.descrizione + "\n\n";
+  text += "Procedimento:\n";
+
+  item.procedimento.forEach((step, i) => {
+    text += (i + 1) + ". " + step + "\n";
+  });
+
+  out.innerText = text;
+}
+</script>
+
+</body>
+</html>
